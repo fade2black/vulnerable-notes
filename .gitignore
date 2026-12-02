@@ -1,0 +1,31 @@
+# Bundler config
+/.bundle
+
+# Environment files
+/.env*
+
+# Logs and temp files (keep the placeholder .keep files)
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# SQLite databases and uploaded files
+/storage/*
+!/storage/.keep
+/db/*.sqlite3*
+
+# Rails credentials key
+/config/master.key
+
+# Misc
+/public/assets
+/node_modules
+.DS_Store
+.byebug_history
