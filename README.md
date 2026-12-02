@@ -96,8 +96,9 @@ You can also register your own account at `/signup`.
 
 ## The challenge: find 6 vulnerabilities
 
-Each vulnerability below is from the OWASP Top 10 family. Some of them hide a
-`FLAG{...}` string that proves a successful exploit.
+The app contains **6 vulnerabilities**. Find and exploit all of them.
+Some of them hide a secret string in the format `FLAG{...}`. **You must retrieve those
+flags.** A flag can only be obtained by actually exploiting the vulnerability.
 
 | # | Category                       | Hint |
 |---|--------------------------------|------|
@@ -108,8 +109,20 @@ Each vulnerability below is from the OWASP Top 10 family. Some of them hide a
 | 5 | Cross-Site Request Forgery     | Can another website change your profile while you're logged in? |
 | 6 | Path Traversal                 | What else can the document downloader reach besides `shared_docs/`? |
 
-Flags to collect: `FLAG{admin_panel_reached}`, `FLAG{idor_private_admin_note}`,
-`FLAG{path_traversal_escaped_shared_docs}`.
+### Rules: what to submit
+
+There are **3 flags** in total. For **each** of the 6 vulnerabilities, submit:
+
+1. **Proof of exploitation:**
+   - **#1, #3, #4, #6:** the `FLAG{...}` string you retrieved.
+     (#1 and #4 lead to the same flag, so for those also explain which technique you used.)
+   - **#2 (XSS) and #5 (CSRF):** these have no flag, because they run in the victim's browser.
+     Submit a **screenshot** showing the result (for example a JavaScript `alert` popup for XSS,
+     or a profile changed by your attacker page for CSRF).
+2. **The exact request or payload** you used (URL, form values or a Burp/curl request).
+3. **A short explanation** of the root cause and how to fix it.
+
+A finding counts only when it includes proof. A flag without the payload that produced it doesn't count.
 
 ### Useful tools
 
@@ -130,5 +143,4 @@ app/controllers/   sessions, users, notes, comments, documents, admin
 app/views/         ERB templates (layout has inline CSS)
 db/seeds.rb        demo users, notes and comments
 shared_docs/       files served by the document downloader
-secret/flag.txt    a file that should NOT be downloadable
 ```
