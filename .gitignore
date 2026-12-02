@@ -21,8 +21,6 @@
 !/storage/.keep
 /db/*.sqlite3*
 
-# Rails credentials key
-/config/master.key
 
 # Misc
 /public/assets
