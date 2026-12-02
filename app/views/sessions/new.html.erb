@@ -1,0 +1,13 @@
+<div class="card narrow">
+  <h2>Log in</h2>
+  <%= form_with url: login_path do %>
+    <label for="username">Username</label>
+    <%= text_field_tag :username, params[:username], autofocus: true %>
+    <label for="password">Password</label>
+    <%= password_field_tag :password %>
+    <div class="actions">
+      <%= submit_tag "Log in" %>
+      <span class="muted">No account? <%= link_to "Sign up", signup_path %></span>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,6 @@
+<div class="note-card">
+  <h4><%= link_to note.title, note_path(note) %></h4>
+  <div class="muted">by <%= note.user.username %> · <%= note.created_at.strftime("%b %d, %Y") %></div>
+  <p><%= truncate(note.body, length: 90) %></p>
+  <span class="badge <%= 'private' unless note.public? %>"><%= note.public? ? "Public" : "Private" %></span>
+</div>

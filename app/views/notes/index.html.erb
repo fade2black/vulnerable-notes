@@ -1,0 +1,16 @@
+<div class="actions" style="justify-content:space-between;margin:0 0 16px">
+  <h2 style="margin:0">My notes</h2>
+  <%= link_to "+ New note", new_note_path, class: "btn" %>
+</div>
+<% if @my_notes.any? %>
+  <div class="grid"><%= render partial: "note", collection: @my_notes %></div>
+<% else %>
+  <div class="card muted">You have no notes yet. Create your first one!</div>
+<% end %>
+
+<h2 style="margin-top:36px">Public notes from others</h2>
+<% if @public_notes.any? %>
+  <div class="grid"><%= render partial: "note", collection: @public_notes %></div>
+<% else %>
+  <div class="card muted">Nobody has shared anything yet.</div>
+<% end %>

@@ -1,0 +1,30 @@
+<div class="card">
+  <span class="badge <%= 'private' unless @note.public? %>"><%= @note.public? ? "Public" : "Private" %></span>
+  <h2 style="margin-top:8px"><%= @note.title %></h2>
+  <div class="muted">by <%= @note.user.username %> · <%= @note.created_at.strftime("%b %d, %Y %H:%M") %></div>
+  <p class="note-body"><%= @note.body %></p>
+  <div class="actions">
+    <%= link_to "← Back", notes_path, class: "btn secondary" %>
+    <% if @note.user == current_user %>
+      <%= link_to "Edit", edit_note_path(@note), class: "btn" %>
+      <%= button_to "Delete", note_path(@note), method: :delete, class: "danger" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <h3>💬 Comments (<%= @note.comments.size %>)</h3>
+  <% @note.comments.includes(:user).order(:created_at).each do |comment| %>
+    <div class="comment">
+      <strong><%= comment.user.username %></strong>
+      <span class="muted">· <%= time_ago_in_words(comment.created_at) %> ago</span>
+      <%# VULN #2 (Stored XSS): comment body is rendered as raw HTML. %>
+      <div><%= raw comment.body %></div>
+    </div>
+  <% end %>
+  <%= form_with model: [@note, @comment] do |f| %>
+    <%= f.label :body, "Add a comment (basic HTML formatting allowed)" %>
+    <%= f.text_area :body, style: "min-height:70px" %>
+    <div class="actions"><%= f.submit "Post comment" %></div>
+  <% end %>
+</div>

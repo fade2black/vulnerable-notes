@@ -1,0 +1,13 @@
+<div class="card narrow">
+  <h2>Create an account</h2>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: signup_path do |f| %>
+    <%= f.label :username %>
+    <%= f.text_field :username, autofocus: true %>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+    <%= f.label :password %>
+    <%= f.password_field :password %>
+    <div class="actions"><%= f.submit "Sign up" %></div>
+  <% end %>
+</div>

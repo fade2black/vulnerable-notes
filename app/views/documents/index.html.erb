@@ -1,0 +1,13 @@
+<div class="card">
+  <h2>📁 Team documents</h2>
+  <p class="muted">Shared files available to every member.</p>
+  <table>
+    <tr><th>File</th><th></th></tr>
+    <% @documents.each do |doc| %>
+      <tr>
+        <td><%= doc %></td>
+        <td><%= link_to "Download", documents_download_path(file: doc) %></td>
+      </tr>
+    <% end %>
+  </table>
+</div>

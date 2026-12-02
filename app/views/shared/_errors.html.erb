@@ -1,0 +1,3 @@
+<% if record.errors.any? %>
+  <div class="errors"><% record.errors.full_messages.each do |m| %><div><%= m %></div><% end %></div>
+<% end %>

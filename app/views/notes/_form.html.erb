@@ -1,0 +1,12 @@
+<%= render "shared/errors", record: note %>
+<%= form_with model: note do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title %>
+  <%= f.label :body %>
+  <%= f.text_area :body %>
+  <label class="check"><%= f.check_box :public %> Make this note public</label>
+  <div class="actions">
+    <%= f.submit %>
+    <%= link_to "Cancel", notes_path, class: "btn secondary" %>
+  </div>
+<% end %>

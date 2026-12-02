@@ -1,0 +1,16 @@
+<div class="card narrow">
+  <h2>Edit profile</h2>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: profile_path, method: :patch do |f| %>
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+    <%= f.label :bio %>
+    <%= f.text_area :bio %>
+    <%= f.label :password, "New password" %>
+    <%= f.password_field :password, value: @user.password %>
+    <div class="actions">
+      <%= f.submit "Save" %>
+      <%= link_to "Cancel", profile_path, class: "btn secondary" %>
+    </div>
+  <% end %>
+</div>

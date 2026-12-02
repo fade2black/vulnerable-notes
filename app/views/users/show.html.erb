@@ -1,0 +1,7 @@
+<div class="card">
+  <h2>👤 <%= @user.username %></h2>
+  <p><strong>Email:</strong> <%= @user.email.presence || "—" %></p>
+  <p><strong>Role:</strong> <%= @user.admin? ? "Administrator" : "Member" %></p>
+  <p><strong>Bio:</strong><br><span class="note-body"><%= @user.bio.presence || "No bio yet." %></span></p>
+  <div class="actions"><%= link_to "Edit profile", profile_edit_path, class: "btn" %></div>
+</div>

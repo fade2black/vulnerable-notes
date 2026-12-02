@@ -1,0 +1,4 @@
+Team Handbook
+1. Be kind.
+2. Keep private notes private.
+3. Report security issues to the admin.

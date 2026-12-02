@@ -1,0 +1,10 @@
+<div class="card">
+  <h2>🛡️ Admin dashboard</h2>
+  <p class="flash notice">FLAG{admin_panel_reached}</p>
+  <table>
+    <tr><th>ID</th><th>Username</th><th>Email</th><th>Password</th><th>Admin</th></tr>
+    <% @users.each do |u| %>
+      <tr><td><%= u.id %></td><td><%= u.username %></td><td><%= u.email %></td><td><code><%= u.password %></code></td><td><%= u.admin? ? "✅" : "" %></td></tr>
+    <% end %>
+  </table>
+</div>
